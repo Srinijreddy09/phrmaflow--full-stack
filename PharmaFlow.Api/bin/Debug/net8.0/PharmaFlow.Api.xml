@@ -1,0 +1,479 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>PharmaFlow.Api</name>
+    </assembly>
+    <members>
+        <member name="T:PharmaFlow.Api.Contracts.LoginRequest">
+            <summary>Credentials used to authenticate a PharmaFlow user.</summary>
+        </member>
+        <member name="T:PharmaFlow.Api.Contracts.UserResponse">
+            <summary>Public profile fields for an authenticated user.</summary>
+        </member>
+        <member name="M:PharmaFlow.Api.Contracts.UserResponse.#ctor(System.Guid,System.Nullable{System.Guid},System.String,System.String,System.String,System.String,System.String)">
+            <summary>Public profile fields for an authenticated user.</summary>
+        </member>
+        <member name="T:PharmaFlow.Api.Contracts.UpdateUserProfileRequest">
+            <summary>Fields that an authenticated user may update on their profile.</summary>
+        </member>
+        <member name="T:PharmaFlow.Api.Contracts.ChangePasswordRequest">
+            <summary>Credentials required to change an authenticated user's password.</summary>
+        </member>
+        <member name="T:PharmaFlow.Api.Contracts.LoginResponse">
+            <summary>A JWT and the authenticated user's public profile.</summary>
+        </member>
+        <member name="M:PharmaFlow.Api.Contracts.LoginResponse.#ctor(System.String,System.DateTimeOffset,PharmaFlow.Api.Contracts.UserResponse)">
+            <summary>A JWT and the authenticated user's public profile.</summary>
+        </member>
+        <member name="T:PharmaFlow.Api.Contracts.PasswordResetRequest">
+            <summary>Starts a password reset for an email address.</summary>
+        </member>
+        <member name="T:PharmaFlow.Api.Contracts.PasswordResetResponse">
+            <summary>Indicates that a password reset request was accepted.</summary>
+        </member>
+        <member name="M:PharmaFlow.Api.Contracts.PasswordResetResponse.#ctor(System.Boolean,System.String)">
+            <summary>Indicates that a password reset request was accepted.</summary>
+        </member>
+        <member name="T:PharmaFlow.Api.Contracts.CompletePasswordResetRequest">
+            <summary>Completes a password reset using the one-time token.</summary>
+        </member>
+        <member name="T:PharmaFlow.Api.Contracts.RegisterLaboratoryRequest">
+            <summary>Registers a requester or provider laboratory with its licence document.</summary>
+        </member>
+        <member name="T:PharmaFlow.Api.Contracts.RegistrationResponse">
+            <summary>A submitted laboratory registration.</summary>
+        </member>
+        <member name="M:PharmaFlow.Api.Contracts.RegistrationResponse.#ctor(System.Guid,System.String,System.DateTimeOffset)">
+            <summary>A submitted laboratory registration.</summary>
+        </member>
+        <member name="T:PharmaFlow.Api.Contracts.RegistrationStatusResponse">
+            <summary>The current review state of a laboratory registration.</summary>
+        </member>
+        <member name="M:PharmaFlow.Api.Contracts.RegistrationStatusResponse.#ctor(System.Guid,System.String,System.String,System.DateTimeOffset,System.Nullable{System.DateTimeOffset},System.String,System.Int16,System.Collections.Generic.IReadOnlyList{PharmaFlow.Api.Contracts.RegistrationHistoryResponse})">
+            <summary>The current review state of a laboratory registration.</summary>
+        </member>
+        <member name="T:PharmaFlow.Api.Contracts.RegistrationHistoryResponse">
+            <summary>A decision or submission event in a registration's review history.</summary>
+        </member>
+        <member name="M:PharmaFlow.Api.Contracts.RegistrationHistoryResponse.#ctor(System.String,System.String,System.DateTimeOffset)">
+            <summary>A decision or submission event in a registration's review history.</summary>
+        </member>
+        <member name="T:PharmaFlow.Api.Contracts.RegistrationDocumentResponse">
+            <summary>Metadata for a licence document attached to a registration.</summary>
+        </member>
+        <member name="M:PharmaFlow.Api.Contracts.RegistrationDocumentResponse.#ctor(System.Guid,System.String,System.String,System.Int64,System.DateTimeOffset)">
+            <summary>Metadata for a licence document attached to a registration.</summary>
+        </member>
+        <member name="T:PharmaFlow.Api.Contracts.PendingRegistrationResponse">
+            <summary>A pending registration for administrator review.</summary>
+        </member>
+        <member name="M:PharmaFlow.Api.Contracts.PendingRegistrationResponse.#ctor(System.Guid,System.String,System.String,System.String,System.DateTimeOffset)">
+            <summary>A pending registration for administrator review.</summary>
+        </member>
+        <member name="T:PharmaFlow.Api.Contracts.AdminOverviewResponse">
+            <summary>Counts of records used for the administrator overview.</summary>
+        </member>
+        <member name="M:PharmaFlow.Api.Contracts.AdminOverviewResponse.#ctor(System.Int32,System.Int32,System.Int32,System.Int32,System.Int32,System.Int32,System.Int32,System.Int32,System.Int32,System.Int32)">
+            <summary>Counts of records used for the administrator overview.</summary>
+        </member>
+        <member name="T:PharmaFlow.Api.Contracts.AdminLaboratoryResponse">
+            <summary>Administrator view of a registered laboratory and its account.</summary>
+        </member>
+        <member name="M:PharmaFlow.Api.Contracts.AdminLaboratoryResponse.#ctor(System.Guid,System.Guid,System.Guid,System.String,System.String,System.String,System.String,System.String,System.String,System.String,System.String,System.String,System.String,System.String,System.String,System.String,System.Nullable{System.DateOnly},System.Nullable{System.DateOnly},System.DateTimeOffset,System.Nullable{System.DateTimeOffset})">
+            <summary>Administrator view of a registered laboratory and its account.</summary>
+        </member>
+        <member name="T:PharmaFlow.Api.Contracts.AdminRegistrationResponse">
+            <summary>Administrator review details for a registration.</summary>
+        </member>
+        <member name="M:PharmaFlow.Api.Contracts.AdminRegistrationResponse.#ctor(System.Guid,System.Guid,System.Guid,System.String,System.String,System.String,System.String,System.String,System.String,System.String,System.String,System.String,System.String,System.String,System.String,System.String,System.String,System.Nullable{System.DateOnly},System.Nullable{System.DateOnly},System.Int16,System.String,System.DateTimeOffset,System.Nullable{System.DateTimeOffset})">
+            <summary>Administrator review details for a registration.</summary>
+        </member>
+        <member name="T:PharmaFlow.Api.Contracts.RegistrationDecisionRequest">
+            <summary>Decision information for approving or rejecting a registration.</summary>
+        </member>
+        <member name="T:PharmaFlow.Api.Contracts.SetLaboratoryStatusRequest">
+            <summary>Changes an approved laboratory account's active state.</summary>
+        </member>
+        <member name="T:PharmaFlow.Api.Contracts.LaboratoryResponse">
+            <summary>A laboratory profile exposed by the API.</summary>
+        </member>
+        <member name="M:PharmaFlow.Api.Contracts.LaboratoryResponse.#ctor(System.Guid,System.String,System.String,System.String,System.String,System.String,System.String,System.String,System.String,System.String,System.String,System.String,System.String,System.String,System.Nullable{System.DateOnly},System.Nullable{System.DateOnly},System.String[],System.Nullable{System.TimeOnly},System.Nullable{System.TimeOnly},System.DateTimeOffset,System.DateTimeOffset)">
+            <summary>A laboratory profile exposed by the API.</summary>
+        </member>
+        <member name="T:PharmaFlow.Api.Contracts.UpdateLaboratoryProfileRequest">
+            <summary>Fields that a laboratory may change in its profile.</summary>
+        </member>
+        <member name="T:PharmaFlow.Api.Contracts.EquipmentResponse">
+            <summary>Equipment visible to providers and public catalogue clients.</summary>
+        </member>
+        <member name="M:PharmaFlow.Api.Contracts.EquipmentResponse.#ctor(System.Guid,System.Guid,System.String,System.String,System.String,System.String,System.Boolean,System.Int32,System.String,System.Nullable{System.DateTimeOffset},System.DateTimeOffset,System.DateTimeOffset)">
+            <summary>Equipment visible to providers and public catalogue clients.</summary>
+        </member>
+        <member name="T:PharmaFlow.Api.Contracts.CreateEquipmentRequest">
+            <summary>Fields required to create provider equipment.</summary>
+        </member>
+        <member name="T:PharmaFlow.Api.Contracts.UpdateEquipmentRequest">
+            <summary>Fields that may be changed on provider equipment.</summary>
+        </member>
+        <member name="T:PharmaFlow.Api.Contracts.ServiceResponse">
+            <summary>A laboratory testing service.</summary>
+        </member>
+        <member name="M:PharmaFlow.Api.Contracts.ServiceResponse.#ctor(System.Guid,System.Guid,System.String,System.String,System.Decimal,System.String,System.Decimal,System.String,System.String,System.String,System.String,System.DateTimeOffset,System.DateTimeOffset)">
+            <summary>A laboratory testing service.</summary>
+        </member>
+        <member name="T:PharmaFlow.Api.Contracts.CreateServiceRequest">
+            <summary>Fields required to create a laboratory testing service.</summary>
+        </member>
+        <member name="T:PharmaFlow.Api.Contracts.UpdateServiceRequest">
+            <summary>Fields that may be changed on a laboratory testing service.</summary>
+        </member>
+        <member name="T:PharmaFlow.Api.Contracts.AvailabilitySlotResponse">
+            <summary>An available or held appointment slot.</summary>
+        </member>
+        <member name="M:PharmaFlow.Api.Contracts.AvailabilitySlotResponse.#ctor(System.Guid,System.Guid,System.DateOnly,System.TimeOnly,System.TimeOnly,System.String,System.DateTimeOffset,System.DateTimeOffset)">
+            <summary>An available or held appointment slot.</summary>
+        </member>
+        <member name="T:PharmaFlow.Api.Contracts.CreateAvailabilitySlotRequest">
+            <summary>Fields required to create an appointment slot.</summary>
+        </member>
+        <member name="T:PharmaFlow.Api.Contracts.UpdateAvailabilitySlotRequest">
+            <summary>Fields that may be changed on an appointment slot.</summary>
+        </member>
+        <member name="T:PharmaFlow.Api.Contracts.BookingResponse">
+            <summary>A booking and its related catalogue labels.</summary>
+        </member>
+        <member name="M:PharmaFlow.Api.Contracts.BookingResponse.#ctor(System.Guid,System.Guid,System.Guid,System.Guid,System.Guid,System.DateOnly,System.TimeOnly,System.TimeOnly,System.String,System.String,System.String,System.String,System.Decimal,System.String,System.String,System.String,System.String,System.DateTimeOffset,System.DateTimeOffset,System.Nullable{System.DateTimeOffset})">
+            <summary>A booking and its related catalogue labels.</summary>
+        </member>
+        <member name="T:PharmaFlow.Api.Contracts.CreateBookingRequest">
+            <summary>Creates a booking for an available service slot.</summary>
+        </member>
+        <member name="T:PharmaFlow.Api.Contracts.RejectBookingRequest">
+            <summary>A provider's reason for rejecting a booking.</summary>
+        </member>
+        <member name="T:PharmaFlow.Api.Contracts.SubmitSampleRequest">
+            <summary>Sample details submitted for a confirmed booking.</summary>
+        </member>
+        <member name="T:PharmaFlow.Api.Contracts.BookingSampleResponse">
+            <summary>Sample details attached to a booking.</summary>
+        </member>
+        <member name="M:PharmaFlow.Api.Contracts.BookingSampleResponse.#ctor(System.Guid,System.Guid,System.String,System.String,System.Decimal,System.String,System.String)">
+            <summary>Sample details attached to a booking.</summary>
+        </member>
+        <member name="T:PharmaFlow.Api.Contracts.BookingStatusHistoryResponse">
+            <summary>A status-history entry for a booking.</summary>
+        </member>
+        <member name="M:PharmaFlow.Api.Contracts.BookingStatusHistoryResponse.#ctor(System.Guid,System.String,System.String,System.DateTimeOffset)">
+            <summary>A status-history entry for a booking.</summary>
+        </member>
+        <member name="T:PharmaFlow.Api.Contracts.ReportResponse">
+            <summary>A laboratory report and its stored-file metadata.</summary>
+        </member>
+        <member name="M:PharmaFlow.Api.Contracts.ReportResponse.#ctor(System.Guid,System.Guid,System.String,System.String,System.String,System.String,System.Int64,System.DateTimeOffset)">
+            <summary>A laboratory report and its stored-file metadata.</summary>
+        </member>
+        <member name="T:PharmaFlow.Api.Contracts.CreateReportRequest">
+            <summary>Uploads a final report for a completed test.</summary>
+        </member>
+        <member name="T:PharmaFlow.Api.Contracts.RatingResponse">
+            <summary>A rating and feedback entry.</summary>
+        </member>
+        <member name="M:PharmaFlow.Api.Contracts.RatingResponse.#ctor(System.Guid,System.Guid,System.Guid,System.Guid,System.Guid,System.String,System.String,System.String,System.Int16,System.String,System.DateTimeOffset)">
+            <summary>A rating and feedback entry.</summary>
+        </member>
+        <member name="T:PharmaFlow.Api.Contracts.CreateRatingRequest">
+            <summary>Submits a rating for a completed booking.</summary>
+        </member>
+        <member name="T:PharmaFlow.Api.Contracts.CreatePaymentRequest">
+            <summary>Starts a simulated payment for a requester-owned booking.</summary>
+        </member>
+        <member name="T:PharmaFlow.Api.Contracts.PaymentResponse">
+            <summary>A recorded payment receipt.</summary>
+        </member>
+        <member name="M:PharmaFlow.Api.Contracts.PaymentResponse.#ctor(System.Guid,System.Guid,System.Decimal,System.String,System.String,System.String,System.String,System.Nullable{System.DateTimeOffset},System.DateTimeOffset)">
+            <summary>A recorded payment receipt.</summary>
+        </member>
+        <member name="T:PharmaFlow.Api.Contracts.BookingPaymentSummaryResponse">
+            <summary>Booking and price details shown before payment.</summary>
+        </member>
+        <member name="M:PharmaFlow.Api.Contracts.BookingPaymentSummaryResponse.#ctor(System.Guid,System.String,System.String,System.String,System.String,System.String,System.String,System.Decimal,System.Decimal,System.Decimal,System.String,PharmaFlow.Api.Contracts.PaymentResponse)">
+            <summary>Booking and price details shown before payment.</summary>
+        </member>
+        <member name="M:PharmaFlow.Api.Controllers.AdminController.GetPending(System.Threading.CancellationToken)">
+            <summary>Lists registrations awaiting administrator review.</summary>
+        </member>
+        <member name="M:PharmaFlow.Api.Controllers.AdminController.GetRegistrations(System.Threading.CancellationToken)">
+            <summary>Lists all registration submissions for administrator review.</summary>
+        </member>
+        <member name="M:PharmaFlow.Api.Controllers.AdminController.GetLaboratories(System.Threading.CancellationToken)">
+            <summary>Lists approved laboratories and their current account status.</summary>
+        </member>
+        <member name="M:PharmaFlow.Api.Controllers.AdminController.GetLaboratory(System.Guid,System.Threading.CancellationToken)">
+            <summary>Gets an approved laboratory and account details.</summary>
+        </member>
+        <member name="M:PharmaFlow.Api.Controllers.AdminController.GetRegistration(System.Guid,System.Threading.CancellationToken)">
+            <summary>Gets full registration and laboratory details for administrator review.</summary>
+        </member>
+        <member name="M:PharmaFlow.Api.Controllers.AdminController.GetOverview(System.Threading.CancellationToken)">
+            <summary>Returns platform counts for the administrator overview.</summary>
+        </member>
+        <member name="M:PharmaFlow.Api.Controllers.AdminController.Approve(System.Guid,PharmaFlow.Api.Contracts.RegistrationDecisionRequest,System.Threading.CancellationToken)">
+            <summary>Approves a pending laboratory registration.</summary>
+        </member>
+        <member name="M:PharmaFlow.Api.Controllers.AdminController.Reject(System.Guid,PharmaFlow.Api.Contracts.RegistrationDecisionRequest,System.Threading.CancellationToken)">
+            <summary>Rejects a pending laboratory registration.</summary>
+        </member>
+        <member name="M:PharmaFlow.Api.Controllers.AdminController.SetLaboratoryStatus(System.Guid,PharmaFlow.Api.Contracts.SetLaboratoryStatusRequest,System.Threading.CancellationToken)">
+            <summary>Activates or deactivates an approved laboratory account.</summary>
+        </member>
+        <member name="M:PharmaFlow.Api.Controllers.AuthController.Login(PharmaFlow.Api.Contracts.LoginRequest,System.Threading.CancellationToken)">
+            <summary>Authenticates a user and returns a JWT bearer token.</summary>
+        </member>
+        <member name="M:PharmaFlow.Api.Controllers.AuthController.RequestPasswordReset(PharmaFlow.Api.Contracts.PasswordResetRequest,System.Threading.CancellationToken)">
+            <summary>Starts a password reset; Development returns a one-time token in the response.</summary>
+        </member>
+        <member name="M:PharmaFlow.Api.Controllers.AuthController.CompletePasswordReset(PharmaFlow.Api.Contracts.CompletePasswordResetRequest,System.Threading.CancellationToken)">
+            <summary>Consumes a one-time reset token and changes the password.</summary>
+        </member>
+        <member name="M:PharmaFlow.Api.Controllers.AuthController.GetCurrentUser(System.Threading.CancellationToken)">
+            <summary>Returns the current user's public profile.</summary>
+        </member>
+        <member name="M:PharmaFlow.Api.Controllers.AuthController.UpdateCurrentUser(PharmaFlow.Api.Contracts.UpdateUserProfileRequest,System.Threading.CancellationToken)">
+            <summary>Updates the current user's display name.</summary>
+        </member>
+        <member name="M:PharmaFlow.Api.Controllers.AuthController.ChangePassword(PharmaFlow.Api.Contracts.ChangePasswordRequest,System.Threading.CancellationToken)">
+            <summary>Changes the current user's password after verifying the existing password.</summary>
+        </member>
+        <member name="M:PharmaFlow.Api.Controllers.AvailabilityController.GetAvailability(System.Nullable{System.Guid},System.Nullable{System.Guid},System.Threading.CancellationToken)">
+            <summary>Lists available slots for a service or provider laboratory.</summary>
+        </member>
+        <member name="M:PharmaFlow.Api.Controllers.AvailabilityController.GetMyAvailability(System.Nullable{System.Guid},System.Threading.CancellationToken)">
+            <summary>Lists all slots managed by the authenticated provider.</summary>
+        </member>
+        <member name="M:PharmaFlow.Api.Controllers.AvailabilityController.GetMyAvailabilityById(System.Guid,System.Threading.CancellationToken)">
+            <summary>Gets a slot managed by the authenticated provider.</summary>
+        </member>
+        <member name="M:PharmaFlow.Api.Controllers.AvailabilityController.CreateAvailability(PharmaFlow.Api.Contracts.CreateAvailabilitySlotRequest,System.Threading.CancellationToken)">
+            <summary>Creates an availability slot for a service owned by the authenticated provider.</summary>
+        </member>
+        <member name="M:PharmaFlow.Api.Controllers.AvailabilityController.UpdateAvailability(System.Guid,PharmaFlow.Api.Contracts.UpdateAvailabilitySlotRequest,System.Threading.CancellationToken)">
+            <summary>Updates a slot owned by the authenticated provider.</summary>
+        </member>
+        <member name="M:PharmaFlow.Api.Controllers.AvailabilityController.DeleteAvailability(System.Guid,System.Threading.CancellationToken)">
+            <summary>Deletes a slot owned by the authenticated provider.</summary>
+        </member>
+        <member name="M:PharmaFlow.Api.Controllers.BookingsController.CreateBooking(PharmaFlow.Api.Contracts.CreateBookingRequest,System.Threading.CancellationToken)">
+            <summary>Creates a booking for the authenticated requester.</summary>
+        </member>
+        <member name="M:PharmaFlow.Api.Controllers.BookingsController.GetMyBookings(System.Threading.CancellationToken)">
+            <summary>Lists bookings requested by the authenticated requester.</summary>
+        </member>
+        <member name="M:PharmaFlow.Api.Controllers.BookingsController.GetProviderBookings(System.Threading.CancellationToken)">
+            <summary>Lists bookings assigned to the authenticated provider.</summary>
+        </member>
+        <member name="M:PharmaFlow.Api.Controllers.BookingsController.GetBooking(System.Guid,System.Threading.CancellationToken)">
+            <summary>Gets a booking when the authenticated user's laboratory is a participant.</summary>
+        </member>
+        <member name="M:PharmaFlow.Api.Controllers.BookingsController.Approve(System.Guid,System.Threading.CancellationToken)">
+            <summary>Approves a pending booking for the authenticated provider.</summary>
+        </member>
+        <member name="M:PharmaFlow.Api.Controllers.BookingsController.Reject(System.Guid,PharmaFlow.Api.Contracts.RejectBookingRequest,System.Threading.CancellationToken)">
+            <summary>Rejects a pending booking for the authenticated provider.</summary>
+        </member>
+        <member name="M:PharmaFlow.Api.Controllers.BookingsController.Cancel(System.Guid,System.Threading.CancellationToken)">
+            <summary>Cancels a booking owned by the authenticated requester.</summary>
+        </member>
+        <member name="M:PharmaFlow.Api.Controllers.EquipmentController.GetImage(System.Guid,System.Threading.CancellationToken)">
+            <summary>Returns the stored image for published equipment or equipment owned by the authenticated provider.</summary>
+        </member>
+        <member name="M:PharmaFlow.Api.Controllers.EquipmentController.UploadImage(System.Guid,Microsoft.AspNetCore.Http.IFormFile,System.Threading.CancellationToken)">
+            <summary>Uploads or replaces an image for equipment owned by the authenticated provider.</summary>
+        </member>
+        <member name="M:PharmaFlow.Api.Controllers.EquipmentController.GetEquipment(System.Nullable{System.Guid},System.Threading.CancellationToken)">
+            <summary>Lists published equipment, optionally filtered by laboratory.</summary>
+        </member>
+        <member name="M:PharmaFlow.Api.Controllers.EquipmentController.GetEquipmentById(System.Guid,System.Threading.CancellationToken)">
+            <summary>Gets published equipment details.</summary>
+        </member>
+        <member name="M:PharmaFlow.Api.Controllers.EquipmentController.GetMyEquipment(System.Threading.CancellationToken)">
+            <summary>Lists all equipment managed by the authenticated provider.</summary>
+        </member>
+        <member name="M:PharmaFlow.Api.Controllers.EquipmentController.GetMyEquipmentById(System.Guid,System.Threading.CancellationToken)">
+            <summary>Gets any equipment managed by the authenticated provider, including drafts.</summary>
+        </member>
+        <member name="M:PharmaFlow.Api.Controllers.EquipmentController.CreateEquipment(PharmaFlow.Api.Contracts.CreateEquipmentRequest,System.Threading.CancellationToken)">
+            <summary>Creates equipment for the authenticated provider.</summary>
+        </member>
+        <member name="M:PharmaFlow.Api.Controllers.EquipmentController.UpdateEquipment(System.Guid,PharmaFlow.Api.Contracts.UpdateEquipmentRequest,System.Threading.CancellationToken)">
+            <summary>Updates equipment owned by the authenticated provider.</summary>
+        </member>
+        <member name="M:PharmaFlow.Api.Controllers.EquipmentController.DeleteEquipment(System.Guid,System.Threading.CancellationToken)">
+            <summary>Deletes equipment owned by the authenticated provider.</summary>
+        </member>
+        <member name="M:PharmaFlow.Api.Controllers.LaboratoriesController.GetLaboratories(System.String,System.Threading.CancellationToken)">
+            <summary>Searches active laboratories by name, city, or type.</summary>
+        </member>
+        <member name="M:PharmaFlow.Api.Controllers.LaboratoriesController.GetLaboratory(System.Guid,System.Threading.CancellationToken)">
+            <summary>Gets an active laboratory profile.</summary>
+        </member>
+        <member name="M:PharmaFlow.Api.Controllers.LaboratoriesController.GetMyLaboratory(System.Threading.CancellationToken)">
+            <summary>Gets the authenticated provider's laboratory profile.</summary>
+        </member>
+        <member name="M:PharmaFlow.Api.Controllers.LaboratoriesController.UpdateMyLaboratory(PharmaFlow.Api.Contracts.UpdateLaboratoryProfileRequest,System.Threading.CancellationToken)">
+            <summary>Updates the authenticated provider's laboratory profile.</summary>
+        </member>
+        <member name="M:PharmaFlow.Api.Controllers.PaymentsController.GetBookingSummary(System.Guid,System.Threading.CancellationToken)">
+            <summary>Returns payment and price details for a requester-owned booking.</summary>
+        </member>
+        <member name="M:PharmaFlow.Api.Controllers.PaymentsController.ProcessPayment(PharmaFlow.Api.Contracts.CreatePaymentRequest,System.Threading.CancellationToken)">
+            <summary>Records a simulated payment and returns its receipt.</summary>
+        </member>
+        <member name="M:PharmaFlow.Api.Controllers.PaymentsController.GetMyPayments(System.Threading.CancellationToken)">
+            <summary>Lists payment receipts belonging to the authenticated requester laboratory.</summary>
+        </member>
+        <member name="M:PharmaFlow.Api.Controllers.PaymentsController.GetLaboratoryPayments(System.Threading.CancellationToken)">
+            <summary>Lists receipts recorded for the authenticated provider laboratory.</summary>
+        </member>
+        <member name="M:PharmaFlow.Api.Controllers.RatingsController.GetRatings(System.Nullable{System.Guid},System.Nullable{System.Guid},System.Threading.CancellationToken)">
+            <summary>Lists ratings, optionally limited to a laboratory's bookings.</summary>
+        </member>
+        <member name="M:PharmaFlow.Api.Controllers.RatingsController.GetRating(System.Guid,System.Threading.CancellationToken)">
+            <summary>Gets a rating by identifier.</summary>
+        </member>
+        <member name="M:PharmaFlow.Api.Controllers.RatingsController.CreateRating(PharmaFlow.Api.Contracts.CreateRatingRequest,System.Threading.CancellationToken)">
+            <summary>Submits a rating for a completed booking owned by the requester.</summary>
+        </member>
+        <member name="M:PharmaFlow.Api.Controllers.RegistrationController.Register(PharmaFlow.Api.Contracts.RegisterLaboratoryRequest,System.Threading.CancellationToken)">
+            <summary>Submits a requester or provider laboratory registration with its licence document.</summary>
+        </member>
+        <member name="M:PharmaFlow.Api.Controllers.RegistrationController.GetStatus(System.Guid,System.Threading.CancellationToken)">
+            <summary>Gets the review status of a submitted registration.</summary>
+        </member>
+        <member name="M:PharmaFlow.Api.Controllers.RegistrationController.GetDocuments(System.Guid,System.Threading.CancellationToken)">
+            <summary>Lists licence-document metadata for administrator review.</summary>
+        </member>
+        <member name="M:PharmaFlow.Api.Controllers.RegistrationController.GetMyDocuments(System.Threading.CancellationToken)">
+            <summary>Lists registration-document metadata for the authenticated laboratory.</summary>
+        </member>
+        <member name="M:PharmaFlow.Api.Controllers.RegistrationController.DownloadMyDocument(System.Guid,System.Threading.CancellationToken)">
+            <summary>Downloads a registration document belonging to the authenticated laboratory.</summary>
+        </member>
+        <member name="M:PharmaFlow.Api.Controllers.RegistrationController.DownloadDocument(System.Guid,System.Threading.CancellationToken)">
+            <summary>Downloads a licence document for administrator review.</summary>
+        </member>
+        <member name="M:PharmaFlow.Api.Controllers.ReportsController.GetMyReports(System.Threading.CancellationToken)">
+            <summary>Lists final reports available to the authenticated requester.</summary>
+        </member>
+        <member name="M:PharmaFlow.Api.Controllers.ReportsController.GetProviderReports(System.Threading.CancellationToken)">
+            <summary>Lists reports uploaded by or available to the authenticated provider.</summary>
+        </member>
+        <member name="M:PharmaFlow.Api.Controllers.ReportsController.GetReport(System.Guid,System.Threading.CancellationToken)">
+            <summary>Gets report metadata when the authenticated laboratory is a booking participant.</summary>
+        </member>
+        <member name="M:PharmaFlow.Api.Controllers.ReportsController.UploadReport(PharmaFlow.Api.Contracts.CreateReportRequest,System.Threading.CancellationToken)">
+            <summary>Uploads the final report for a completed booking owned by the provider.</summary>
+        </member>
+        <member name="M:PharmaFlow.Api.Controllers.ReportsController.DownloadReport(System.Guid,System.Threading.CancellationToken)">
+            <summary>Downloads a report available to the authenticated booking participant.</summary>
+        </member>
+        <member name="M:PharmaFlow.Api.Controllers.ServicesController.GetServices(System.Nullable{System.Guid},System.Threading.CancellationToken)">
+            <summary>Lists active services available in the public catalogue.</summary>
+        </member>
+        <member name="M:PharmaFlow.Api.Controllers.ServicesController.GetService(System.Guid,System.Threading.CancellationToken)">
+            <summary>Gets an active service in the public catalogue.</summary>
+        </member>
+        <member name="M:PharmaFlow.Api.Controllers.ServicesController.GetMyServices(System.Threading.CancellationToken)">
+            <summary>Lists all services managed by the authenticated provider.</summary>
+        </member>
+        <member name="M:PharmaFlow.Api.Controllers.ServicesController.GetMyService(System.Guid,System.Threading.CancellationToken)">
+            <summary>Gets a service managed by the authenticated provider.</summary>
+        </member>
+        <member name="M:PharmaFlow.Api.Controllers.ServicesController.CreateService(PharmaFlow.Api.Contracts.CreateServiceRequest,System.Threading.CancellationToken)">
+            <summary>Creates a testing service for equipment owned by the authenticated provider.</summary>
+        </member>
+        <member name="M:PharmaFlow.Api.Controllers.ServicesController.UpdateService(System.Guid,PharmaFlow.Api.Contracts.UpdateServiceRequest,System.Threading.CancellationToken)">
+            <summary>Updates a service owned by the authenticated provider.</summary>
+        </member>
+        <member name="M:PharmaFlow.Api.Controllers.ServicesController.DeleteService(System.Guid,System.Threading.CancellationToken)">
+            <summary>Deletes a service owned by the authenticated provider.</summary>
+        </member>
+        <member name="M:PharmaFlow.Api.Controllers.TestingController.GetSample(System.Guid,System.Threading.CancellationToken)">
+            <summary>Gets sample details for a booking owned by the authenticated requester.</summary>
+        </member>
+        <member name="M:PharmaFlow.Api.Controllers.TestingController.GetProviderSample(System.Guid,System.Threading.CancellationToken)">
+            <summary>Gets sample details for a booking assigned to the authenticated provider.</summary>
+        </member>
+        <member name="M:PharmaFlow.Api.Controllers.TestingController.SubmitSample(System.Guid,PharmaFlow.Api.Contracts.SubmitSampleRequest,System.Threading.CancellationToken)">
+            <summary>Submits or updates sample details for a confirmed booking.</summary>
+        </member>
+        <member name="M:PharmaFlow.Api.Controllers.TestingController.MarkDispatched(System.Guid,System.Threading.CancellationToken)">
+            <summary>Marks a confirmed booking's sample as dispatched.</summary>
+        </member>
+        <member name="M:PharmaFlow.Api.Controllers.TestingController.MoveToNextStage(System.Guid,System.Threading.CancellationToken)">
+            <summary>Advances a testing booking to its next workflow stage.</summary>
+        </member>
+        <member name="M:PharmaFlow.Api.Controllers.TestingController.GetHistory(System.Guid,System.Threading.CancellationToken)">
+            <summary>Gets testing-status history visible to the booking's requester or provider.</summary>
+        </member>
+        <member name="T:PharmaFlow.Api.Migrations.InitialDevSchema">
+            <inheritdoc />
+        </member>
+        <member name="M:PharmaFlow.Api.Migrations.InitialDevSchema.Up(Microsoft.EntityFrameworkCore.Migrations.MigrationBuilder)">
+            <inheritdoc />
+        </member>
+        <member name="M:PharmaFlow.Api.Migrations.InitialDevSchema.Down(Microsoft.EntityFrameworkCore.Migrations.MigrationBuilder)">
+            <inheritdoc />
+        </member>
+        <member name="M:PharmaFlow.Api.Migrations.InitialDevSchema.BuildTargetModel(Microsoft.EntityFrameworkCore.ModelBuilder)">
+            <inheritdoc />
+        </member>
+        <member name="T:PharmaFlow.Api.Migrations.AddPaymentsTable">
+            <inheritdoc />
+        </member>
+        <member name="M:PharmaFlow.Api.Migrations.AddPaymentsTable.Up(Microsoft.EntityFrameworkCore.Migrations.MigrationBuilder)">
+            <inheritdoc />
+        </member>
+        <member name="M:PharmaFlow.Api.Migrations.AddPaymentsTable.Down(Microsoft.EntityFrameworkCore.Migrations.MigrationBuilder)">
+            <inheritdoc />
+        </member>
+        <member name="M:PharmaFlow.Api.Migrations.AddPaymentsTable.BuildTargetModel(Microsoft.EntityFrameworkCore.ModelBuilder)">
+            <inheritdoc />
+        </member>
+        <member name="T:PharmaFlow.Api.Migrations.FullStackAudit">
+            <inheritdoc />
+        </member>
+        <member name="M:PharmaFlow.Api.Migrations.FullStackAudit.Up(Microsoft.EntityFrameworkCore.Migrations.MigrationBuilder)">
+            <inheritdoc />
+        </member>
+        <member name="M:PharmaFlow.Api.Migrations.FullStackAudit.Down(Microsoft.EntityFrameworkCore.Migrations.MigrationBuilder)">
+            <inheritdoc />
+        </member>
+        <member name="M:PharmaFlow.Api.Migrations.FullStackAudit.BuildTargetModel(Microsoft.EntityFrameworkCore.ModelBuilder)">
+            <inheritdoc />
+        </member>
+        <member name="T:PharmaFlow.Api.Migrations.FixEquipmentDraftStepDefault">
+            <inheritdoc />
+        </member>
+        <member name="M:PharmaFlow.Api.Migrations.FixEquipmentDraftStepDefault.Up(Microsoft.EntityFrameworkCore.Migrations.MigrationBuilder)">
+            <inheritdoc />
+        </member>
+        <member name="M:PharmaFlow.Api.Migrations.FixEquipmentDraftStepDefault.Down(Microsoft.EntityFrameworkCore.Migrations.MigrationBuilder)">
+            <inheritdoc />
+        </member>
+        <member name="M:PharmaFlow.Api.Migrations.FixEquipmentDraftStepDefault.BuildTargetModel(Microsoft.EntityFrameworkCore.ModelBuilder)">
+            <inheritdoc />
+        </member>
+        <member name="T:PharmaFlow.Api.Migrations.RepairEmptyPaymentId">
+            <inheritdoc />
+        </member>
+        <member name="M:PharmaFlow.Api.Migrations.RepairEmptyPaymentId.Up(Microsoft.EntityFrameworkCore.Migrations.MigrationBuilder)">
+            <inheritdoc />
+        </member>
+        <member name="M:PharmaFlow.Api.Migrations.RepairEmptyPaymentId.Down(Microsoft.EntityFrameworkCore.Migrations.MigrationBuilder)">
+            <inheritdoc />
+        </member>
+        <member name="M:PharmaFlow.Api.Migrations.RepairEmptyPaymentId.BuildTargetModel(Microsoft.EntityFrameworkCore.ModelBuilder)">
+            <inheritdoc />
+        </member>
+    </members>
+</doc>

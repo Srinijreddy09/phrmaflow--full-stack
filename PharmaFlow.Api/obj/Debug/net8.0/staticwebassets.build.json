@@ -1,0 +1,11 @@
+{
+  "Version": 1,
+  "Hash": "qOgj2VMeI0P5UAScE0faDtBxeKh2mbPgXZXBoYkpCHE=",
+  "Source": "PharmaFlow.Api",
+  "BasePath": "_content/PharmaFlow.Api",
+  "Mode": "Default",
+  "ManifestType": "Build",
+  "ReferencedProjectsConfiguration": [],
+  "DiscoveryPatterns": [],
+  "Assets": []
+}

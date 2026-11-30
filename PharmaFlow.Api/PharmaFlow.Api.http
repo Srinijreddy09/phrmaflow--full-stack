@@ -1,0 +1,421 @@
+@baseUrl = http://localhost:5000/api
+@requesterToken = replace-with-requester-token
+@providerToken = replace-with-provider-token
+@adminToken = replace-with-admin-token
+@registrationId = 00000000-0000-0000-0000-000000000001
+@laboratoryId = 00000000-0000-0000-0000-000000000002
+@equipmentId = 00000000-0000-0000-0000-000000000003
+@serviceId = 00000000-0000-0000-0000-000000000004
+@slotId = 00000000-0000-0000-0000-000000000005
+@bookingId = 00000000-0000-0000-0000-000000000006
+@reportId = 00000000-0000-0000-0000-000000000007
+@ratingId = 00000000-0000-0000-0000-000000000008
+
+### Sign in
+POST {{baseUrl}}/auth/login
+Content-Type: application/json
+
+{
+  "email": "provider@example.com",
+  "password": "replace-with-password"
+}
+
+### Request a password reset (Development returns the token)
+POST {{baseUrl}}/auth/password-reset
+Content-Type: application/json
+
+{
+  "email": "provider@example.com"
+}
+
+### Complete a password reset
+POST {{baseUrl}}/auth/password-reset/complete
+Content-Type: application/json
+
+{
+  "token": "replace-with-development-token",
+  "newPassword": "NewPassword@123"
+}
+
+### Get the current user profile
+GET {{baseUrl}}/auth/me
+Authorization: Bearer {{requesterToken}}
+
+### Register a requester or provider (replace ./licence.pdf with a real file)
+POST {{baseUrl}}/registrations
+Content-Type: multipart/form-data; boundary=PharmaFlowBoundary
+
+--PharmaFlowBoundary
+Content-Disposition: form-data; name="name"
+
+Example Laboratory
+--PharmaFlowBoundary
+Content-Disposition: form-data; name="type"
+
+PROVIDER
+--PharmaFlowBoundary
+Content-Disposition: form-data; name="contactName"
+
+Example Contact
+--PharmaFlowBoundary
+Content-Disposition: form-data; name="email"
+
+provider@example.com
+--PharmaFlowBoundary
+Content-Disposition: form-data; name="password"
+
+ExamplePassword@123
+--PharmaFlowBoundary
+Content-Disposition: form-data; name="streetAddress"
+
+12 Example Street
+--PharmaFlowBoundary
+Content-Disposition: form-data; name="city"
+
+Pune
+--PharmaFlowBoundary
+Content-Disposition: form-data; name="state"
+
+Maharashtra
+--PharmaFlowBoundary
+Content-Disposition: form-data; name="postalCode"
+
+411001
+--PharmaFlowBoundary
+Content-Disposition: form-data; name="phoneNumber"
+
+9876543210
+--PharmaFlowBoundary
+Content-Disposition: form-data; name="licenceNumber"
+
+LIC-12345
+--PharmaFlowBoundary
+Content-Disposition: form-data; name="issuingAuthority"
+
+Example Authority
+--PharmaFlowBoundary
+Content-Disposition: form-data; name="licenceDocument"; filename="licence.pdf"
+Content-Type: application/pdf
+
+< ./licence.pdf
+--PharmaFlowBoundary--
+
+### Check a registration status
+GET {{baseUrl}}/registrations/{{registrationId}}
+
+### List registration document metadata (admin)
+GET {{baseUrl}}/registrations/{{registrationId}}/documents
+Authorization: Bearer {{adminToken}}
+
+### Download a registration document (admin)
+GET {{baseUrl}}/registrations/documents/00000000-0000-0000-0000-000000000009/file
+Authorization: Bearer {{adminToken}}
+
+### List pending registrations (admin)
+GET {{baseUrl}}/admin/verifications/pending
+Authorization: Bearer {{adminToken}}
+
+### Get administrator overview
+GET {{baseUrl}}/admin/overview
+Authorization: Bearer {{adminToken}}
+
+### Approve a registration
+POST {{baseUrl}}/admin/registrations/{{registrationId}}/approve
+Authorization: Bearer {{adminToken}}
+Content-Type: application/json
+
+{
+  "remark": "Documents verified"
+}
+
+### Reject a registration
+POST {{baseUrl}}/admin/registrations/{{registrationId}}/reject
+Authorization: Bearer {{adminToken}}
+Content-Type: application/json
+
+{
+  "remark": "Please provide a current licence"
+}
+
+### Search laboratories
+GET {{baseUrl}}/laboratories?search=Pune
+
+### Get a laboratory profile
+GET {{baseUrl}}/laboratories/{{laboratoryId}}
+
+### Get the provider's laboratory profile
+GET {{baseUrl}}/laboratories/me
+Authorization: Bearer {{providerToken}}
+
+### Update the provider's laboratory profile
+PUT {{baseUrl}}/laboratories/me
+Authorization: Bearer {{providerToken}}
+Content-Type: application/json
+
+{
+  "name": "Example Laboratory",
+  "description": "Accredited testing laboratory",
+  "phoneNumber": "9876543210",
+  "workingDays": ["MONDAY", "TUESDAY", "WEDNESDAY"],
+  "openingTime": "09:00",
+  "closingTime": "17:00"
+}
+
+### List public equipment
+GET {{baseUrl}}/equipment?laboratoryId={{laboratoryId}}
+
+### Get public equipment details
+GET {{baseUrl}}/equipment/{{equipmentId}}
+
+### List provider equipment (including drafts)
+GET {{baseUrl}}/equipment/mine
+Authorization: Bearer {{providerToken}}
+
+### Get one provider equipment item
+GET {{baseUrl}}/equipment/mine/{{equipmentId}}
+Authorization: Bearer {{providerToken}}
+
+### Create equipment
+POST {{baseUrl}}/equipment
+Authorization: Bearer {{providerToken}}
+Content-Type: application/json
+
+{
+  "name": "HPLC system",
+  "model": "Example 2000",
+  "description": "High-performance liquid chromatography equipment.",
+  "isDraft": false
+}
+
+### Update equipment
+PUT {{baseUrl}}/equipment/{{equipmentId}}
+Authorization: Bearer {{providerToken}}
+Content-Type: application/json
+
+{
+  "name": "HPLC system",
+  "model": "Example 2000",
+  "description": "High-performance liquid chromatography equipment.",
+  "status": "ACTIVE",
+  "isDraft": false
+}
+
+### Delete equipment
+DELETE {{baseUrl}}/equipment/{{equipmentId}}
+Authorization: Bearer {{providerToken}}
+
+### List public testing services
+GET {{baseUrl}}/services?laboratoryId={{laboratoryId}}
+
+### Get public service details
+GET {{baseUrl}}/services/{{serviceId}}
+
+### List provider services
+GET {{baseUrl}}/services/mine
+Authorization: Bearer {{providerToken}}
+
+### Get one provider service
+GET {{baseUrl}}/services/mine/{{serviceId}}
+Authorization: Bearer {{providerToken}}
+
+### Create a service
+POST {{baseUrl}}/services
+Authorization: Bearer {{providerToken}}
+Content-Type: application/json
+
+{
+  "equipmentId": "{{equipmentId}}",
+  "name": "Water quality test",
+  "description": "Laboratory analysis of a water sample.",
+  "price": 1200,
+  "currency": "INR",
+  "minimumSampleQuantity": 100,
+  "sampleUnit": "ml",
+  "sampleType": "Water",
+  "estimatedDuration": "3 business days"
+}
+
+### Update a service
+PUT {{baseUrl}}/services/{{serviceId}}
+Authorization: Bearer {{providerToken}}
+Content-Type: application/json
+
+{
+  "name": "Water quality test",
+  "description": "Laboratory analysis of a water sample.",
+  "price": 1250,
+  "currency": "INR",
+  "minimumSampleQuantity": 100,
+  "sampleUnit": "ml",
+  "sampleType": "Water",
+  "estimatedDuration": "3 business days",
+  "status": "ACTIVE"
+}
+
+### Delete a service
+DELETE {{baseUrl}}/services/{{serviceId}}
+Authorization: Bearer {{providerToken}}
+
+### List public availability
+GET {{baseUrl}}/availability?serviceId={{serviceId}}
+
+### List provider availability
+GET {{baseUrl}}/availability/mine?serviceId={{serviceId}}
+Authorization: Bearer {{providerToken}}
+
+### Get a provider availability slot
+GET {{baseUrl}}/availability/mine/{{slotId}}
+Authorization: Bearer {{providerToken}}
+
+### Create an availability slot
+POST {{baseUrl}}/availability
+Authorization: Bearer {{providerToken}}
+Content-Type: application/json
+
+{
+  "serviceId": "{{serviceId}}",
+  "availableOn": "2026-12-01",
+  "startsAt": "10:00",
+  "endsAt": "11:00"
+}
+
+### Update an availability slot
+PUT {{baseUrl}}/availability/{{slotId}}
+Authorization: Bearer {{providerToken}}
+Content-Type: application/json
+
+{
+  "availableOn": "2026-12-01",
+  "startsAt": "10:00",
+  "endsAt": "11:00",
+  "status": "AVAILABLE"
+}
+
+### Delete an availability slot
+DELETE {{baseUrl}}/availability/{{slotId}}
+Authorization: Bearer {{providerToken}}
+
+### Create a booking
+POST {{baseUrl}}/bookings
+Authorization: Bearer {{requesterToken}}
+Content-Type: application/json
+
+{
+  "serviceId": "{{serviceId}}",
+  "availabilitySlotId": "{{slotId}}"
+}
+
+### List requester bookings
+GET {{baseUrl}}/bookings/mine
+Authorization: Bearer {{requesterToken}}
+
+### List provider bookings
+GET {{baseUrl}}/bookings/provider
+Authorization: Bearer {{providerToken}}
+
+### Get a booking (must be a participant)
+GET {{baseUrl}}/bookings/{{bookingId}}
+Authorization: Bearer {{requesterToken}}
+
+### Approve a booking
+POST {{baseUrl}}/bookings/{{bookingId}}/approve
+Authorization: Bearer {{providerToken}}
+
+### Reject a booking
+POST {{baseUrl}}/bookings/{{bookingId}}/reject
+Authorization: Bearer {{providerToken}}
+Content-Type: application/json
+
+{
+  "reason": "The requested testing capacity is unavailable."
+}
+
+### Cancel a booking
+POST {{baseUrl}}/bookings/{{bookingId}}/cancel
+Authorization: Bearer {{requesterToken}}
+
+### Get sample information
+GET {{baseUrl}}/testing/bookings/{{bookingId}}/sample
+Authorization: Bearer {{requesterToken}}
+
+### Submit sample information
+PUT {{baseUrl}}/testing/bookings/{{bookingId}}/sample
+Authorization: Bearer {{requesterToken}}
+Content-Type: application/json
+
+{
+  "sampleName": "Batch A",
+  "sampleType": "Water",
+  "quantity": 100,
+  "unit": "ml",
+  "handlingInstructions": "Keep refrigerated"
+}
+
+### Mark a sample as dispatched
+POST {{baseUrl}}/testing/bookings/{{bookingId}}/dispatch
+Authorization: Bearer {{requesterToken}}
+
+### Advance testing to the next stage
+POST {{baseUrl}}/testing/bookings/{{bookingId}}/next-stage
+Authorization: Bearer {{providerToken}}
+
+### Get booking testing history
+GET {{baseUrl}}/testing/bookings/{{bookingId}}/history
+Authorization: Bearer {{providerToken}}
+
+### List requester reports
+GET {{baseUrl}}/reports/mine
+Authorization: Bearer {{requesterToken}}
+
+### List provider reports
+GET {{baseUrl}}/reports/provider
+Authorization: Bearer {{providerToken}}
+
+### Get report metadata
+GET {{baseUrl}}/reports/{{reportId}}
+Authorization: Bearer {{requesterToken}}
+
+### Upload a final report (replace ./report.pdf with a real file)
+POST {{baseUrl}}/reports
+Authorization: Bearer {{providerToken}}
+Content-Type: multipart/form-data; boundary=ReportBoundary
+
+--ReportBoundary
+Content-Disposition: form-data; name="bookingId"
+
+{{bookingId}}
+--ReportBoundary
+Content-Disposition: form-data; name="title"
+
+Final test report
+--ReportBoundary
+Content-Disposition: form-data; name="description"
+
+Analysis results
+--ReportBoundary
+Content-Disposition: form-data; name="file"; filename="report.pdf"
+Content-Type: application/pdf
+
+< ./report.pdf
+--ReportBoundary--
+
+### Download a report
+GET {{baseUrl}}/reports/{{reportId}}/file
+Authorization: Bearer {{requesterToken}}
+
+### List ratings by laboratory or service
+GET {{baseUrl}}/ratings?laboratoryId={{laboratoryId}}&serviceId={{serviceId}}
+
+### Get one rating
+GET {{baseUrl}}/ratings/{{ratingId}}
+
+### Submit a rating
+POST {{baseUrl}}/ratings
+Authorization: Bearer {{requesterToken}}
+Content-Type: application/json
+
+{
+  "bookingId": "{{bookingId}}",
+  "score": 5,
+  "comment": "Clear and timely results."
+}
